@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -48,14 +49,14 @@ export default function Home() {
         {/* Special Offer Section */}
         <section className="relative w-full rounded-2xl overflow-hidden mb-8 shadow-lg">
           <Image 
-            src="https://picsum.photos/seed/201/800/400" 
-            alt="Special Offer" 
-            width={800} 
+            src="https://picsum.photos/seed/assortment/1200/400"
+            alt="Assortment of baked goods" 
+            width={1200} 
             height={400}
             className="w-full h-auto object-cover"
-            data-ai-hint="dessert pastry"
+            data-ai-hint="baked goods assortment"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent p-6 md:p-8 flex flex-col justify-center">
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm p-6 md:p-8 flex flex-col justify-center">
             <div className="text-white">
               <p className="text-sm font-medium">Get special discount</p>
               <h2 className="text-3xl md:text-4xl font-bold">Up to 50%</h2>

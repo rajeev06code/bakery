@@ -49,12 +49,12 @@ export default function Home() {
         {/* Special Offer Section */}
         <section className="relative w-full rounded-2xl overflow-hidden mb-8 shadow-lg">
           <Image 
-            src="https://picsum.photos/seed/assortment/1200/400"
+            src="https://picsum.photos/seed/bakery/1200/400"
             alt="Assortment of baked goods" 
             width={1200} 
             height={400}
             className="w-full h-auto object-cover"
-            data-ai-hint="baked goods assortment"
+            data-ai-hint="bakery products"
           />
           <div className="absolute inset-0 bg-black/40 backdrop-blur-sm p-6 md:p-8 flex flex-col justify-center">
             <div className="text-white">

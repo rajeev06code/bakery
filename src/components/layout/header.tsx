@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ShoppingCart, User, Menu } from "lucide-react";
+import { ArrowLeft, ShoppingCart, User, Menu, Search, Settings2 } from "lucide-react";
 import { usePathname } from 'next/navigation';
 import { useCart } from "@/hooks/use-cart.tsx";
 import {
@@ -11,6 +11,7 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { Input } from "../ui/input";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -27,22 +28,29 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 hidden md:flex">
       {/* Desktop Header */}
-      <div className="container h-20 items-center justify-between flex">
-        <Link href="/" className="text-2xl font-bold font-headline">
+      <div className="container h-20 items-center justify-between flex gap-6">
+        <Link href="/" className="text-2xl font-bold font-headline flex-shrink-0">
           Sweet Surrender
         </Link>
-        <nav className="flex items-center gap-6 text-sm font-medium">
+        <nav className="flex items-center gap-4 text-sm font-medium">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`transition-colors hover:text-primary ${pathname === link.href ? 'text-primary' : 'text-muted-foreground'}`}
+              className={`transition-colors hover:text-primary whitespace-nowrap ${pathname === link.href ? 'text-primary' : 'text-muted-foreground'}`}
             >
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 flex-grow justify-end">
+          <div className="relative w-full max-w-xs">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Input placeholder="Search for treats..." className="pl-12 h-10 rounded-full bg-secondary border-none" />
+            <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full">
+              <Settings2 className="h-5 w-5 text-muted-foreground" />
+            </Button>
+          </div>
           <Button variant="ghost" size="icon" asChild>
             <Link href="/cart">
               <div className="relative">

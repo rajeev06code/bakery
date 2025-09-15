@@ -2,23 +2,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Heart, ShoppingCart, User,Compass } from "lucide-react";
+import { Home, ShoppingCart, User, ListOrdered } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/hooks/use-cart.tsx";
+import { Button } from "../ui/button";
+import { useState } from "react";
+import { AuthModal } from "../auth/auth-modal";
+
 
 const navItems = [
   { href: "/", icon: Home, label: "Home" },
-  { href: "/products", icon: Compass, label: "Products" },
   { href: "/cart", icon: ShoppingCart, label: "Cart" },
-  { href: "/orders", icon: User, label: "Orders" },
+  { href: "/orders", icon: ListOrdered, label: "Orders" },
 ];
 
 export function BottomNav() {
   const pathname = usePathname();
   const { items } = useCart();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+  const [isAuthModalOpen, setAuthModalOpen] = useState(false);
 
   return (
+    <>
     <div className="fixed bottom-0 left-0 right-0 h-20 bg-card border-t shadow-lg md:hidden z-50">
       <div className="container h-full">
         <nav className="flex justify-around items-center h-full">
@@ -45,8 +50,19 @@ export function BottomNav() {
               </Link>
             );
           })}
+           <div
+            onClick={() => setAuthModalOpen(true)}
+            className={cn(
+                "flex flex-col items-center gap-1 transition-colors w-16 text-muted-foreground hover:text-primary cursor-pointer"
+            )}
+            >
+                <User className="h-6 w-6" />
+                <span className="text-xs font-medium">Login</span>
+            </div>
         </nav>
       </div>
     </div>
+    <AuthModal open={isAuthModalOpen} onOpenChange={setAuthModalOpen} />
+    </>
   );
 }

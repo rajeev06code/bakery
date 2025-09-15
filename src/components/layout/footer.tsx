@@ -13,7 +13,6 @@ export function Footer() {
           <h3 className="text-lg font-headline font-semibold mb-4">Quick Links</h3>
           <ul className="space-y-2">
             <li><Link href="/" className="text-sm hover:text-primary transition-colors">Home</Link></li>
-            <li><Link href="/products" className="text-sm hover:text-primary transition-colors">Products</Link></li>
             <li><Link href="/pre-order" className="text-sm hover:text-primary transition-colors">Pre-Order</Link></li>
             <li><Link href="/orders" className="text-sm hover:text-primary transition-colors">Track Order</Link></li>
           </ul>

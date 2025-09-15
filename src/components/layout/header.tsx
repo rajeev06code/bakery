@@ -17,7 +17,6 @@ import { AuthModal } from "../auth/auth-modal";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
   { href: "/pre-order", label: "Pre-Order" },
   { href: "/orders", label: "Track Order" },
 ];

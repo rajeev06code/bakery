@@ -11,7 +11,7 @@ import { Suspense } from 'react';
 import Loading from './loading';
 
 export const metadata: Metadata = {
-  title: 'Sweet Surrender',
+  title: 'Bake Point',
   description: 'A delightful journey into the world of artisanal bakery and sweets.',
 };
 
@@ -33,7 +33,7 @@ export default function RootLayout({
         <Suspense fallback={<Loading />}>
           <CartProvider>
             <Header />
-            <main className="flex-grow pb-24 md:pb-8 pt-4 md:pt-0">
+            <main className="flex-grow pb-24 md:pb-8 pt-16 md:pt-0">
               {children}
             </main>
             <Footer />

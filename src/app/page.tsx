@@ -70,8 +70,8 @@ export default function Home() {
 
         {/* Categories */}
         <div className="mb-8">
-            <h2 className="text-xl font-bold font-headline mb-4 text-center md:text-left">Categories</h2>
-            <div className="flex items-center md:justify-center gap-4 overflow-x-auto pb-2 -mx-4 px-4">
+            <h2 className="text-xl font-bold font-headline mb-4 text-center">Categories</h2>
+            <div className="flex items-center justify-center gap-4 overflow-x-auto pb-2 -mx-4 px-4">
               {categories.map((category) => (
                 <button
                   key={category.displayName || category.name}

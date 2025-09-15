@@ -26,48 +26,72 @@ export function Header() {
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 hidden md:flex">
-      {/* Desktop Header */}
-      <div className="container h-20 items-center justify-between flex gap-6">
-        <Link href="/" className="text-2xl font-bold font-headline flex-shrink-0">
-          Sweet Surrender
-        </Link>
-        <nav className="flex items-center gap-4 text-sm font-medium">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`transition-colors hover:text-primary whitespace-nowrap ${pathname === link.href ? 'text-primary' : 'text-muted-foreground'}`}
-            >
-              {link.label}
+    <>
+      {/* Mobile Header */}
+       <header className="fixed top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 md:hidden">
+         <div className="container h-16 flex items-center justify-between">
+            <Link href="/" className="text-xl font-bold font-headline">
+              Bake Point
             </Link>
-          ))}
-        </nav>
-        <div className="flex items-center gap-4 flex-grow justify-end">
-          <div className="relative w-full max-w-xs">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input placeholder="Search for treats..." className="pl-12 h-10 rounded-full bg-secondary border-none" />
-            <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full">
-              <Settings2 className="h-5 w-5 text-muted-foreground" />
+            <Button variant="ghost" size="icon" asChild>
+                <Link href="/cart">
+                <div className="relative">
+                    <ShoppingCart className="h-6 w-6" />
+                    {totalItems > 0 && (
+                    <span className="absolute -top-2 -right-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                        {totalItems}
+                    </span>
+                    )}
+                </div>
+                </Link>
+            </Button>
+         </div>
+       </header>
+
+
+      {/* Desktop Header */}
+      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 hidden md:flex">
+        <div className="container h-20 items-center justify-between flex gap-6">
+          <Link href="/" className="text-2xl font-bold font-headline flex-shrink-0">
+            Bake Point
+          </Link>
+          <nav className="flex items-center gap-4 text-sm font-medium">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`transition-colors hover:text-primary whitespace-nowrap ${pathname === link.href ? 'text-primary' : 'text-muted-foreground'}`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex items-center gap-4 flex-grow justify-end">
+            <div className="relative w-full max-w-xs">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Input placeholder="Search for treats..." className="pl-12 h-10 rounded-full bg-secondary border-none" />
+              <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full">
+                <Settings2 className="h-5 w-5 text-muted-foreground" />
+              </Button>
+            </div>
+            <Button variant="ghost" size="icon" asChild>
+              <Link href="/cart">
+                <div className="relative">
+                  <ShoppingCart className="h-6 w-6" />
+                  {totalItems > 0 && (
+                    <span className="absolute -top-2 -right-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                      {totalItems}
+                    </span>
+                  )}
+                </div>
+              </Link>
+            </Button>
+            <Button variant="ghost" size="icon" asChild>
+              <Link href="/login"><User className="h-6 w-6" /></Link>
             </Button>
           </div>
-          <Button variant="ghost" size="icon" asChild>
-            <Link href="/cart">
-              <div className="relative">
-                <ShoppingCart className="h-6 w-6" />
-                {totalItems > 0 && (
-                   <span className="absolute -top-2 -right-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                    {totalItems}
-                  </span>
-                )}
-              </div>
-            </Link>
-          </Button>
-          <Button variant="ghost" size="icon" asChild>
-            <Link href="/login"><User className="h-6 w-6" /></Link>
-          </Button>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

@@ -8,7 +8,7 @@ export default function Loading() {
         <div className="absolute h-24 w-24 rounded-full border-t-4 border-b-4 border-primary animate-spin"></div>
         <Cake className="h-12 w-12 text-primary" />
       </div>
-      <h2 className="mt-6 text-xl font-semibold text-primary">Sweet Surrender</h2>
+      <h2 className="mt-6 text-xl font-semibold text-primary">Bake Point</h2>
       <p className="text-muted-foreground">Baking something sweet for you...</p>
     </div>
   );

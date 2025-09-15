@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="bg-secondary text-foreground py-8 hidden md:block">
       <div className="container mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
-          <h3 className="text-lg font-headline font-semibold mb-4">Sweet Surrender</h3>
+          <h3 className="text-lg font-headline font-semibold mb-4">Bake Point</h3>
           <p className="text-sm text-muted-foreground">Handcrafted with love, baked to perfection.</p>
         </div>
         <div>
@@ -34,7 +34,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container mx-auto px-4 md:px-6 mt-8 pt-8 border-t border-border/50 text-center text-sm text-muted-foreground">
-        <p>&copy; {new Date().getFullYear()} Sweet Surrender. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Bake Point. All rights reserved.</p>
       </div>
     </footer>
   );

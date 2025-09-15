@@ -29,8 +29,8 @@ export function OrderDetailsModal({ order, open, onOpenChange }: OrderDetailsMod
               Placed on {new Date(order.orderDate).toLocaleDateString()}
             </CardDescription>
         </DialogHeader>
-        <ScrollArea className="max-h-[80vh]">
-        <div className="p-6 pt-4 space-y-8">
+        <ScrollArea className="max-h-[80vh] p-6">
+        <div className="space-y-8">
             <div>
                 <h2 className="font-headline text-xl mb-4">Order Status</h2>
                 <div className="flex justify-center">

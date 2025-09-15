@@ -34,10 +34,10 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       {/* Special Offer Section */}
       <section className="bg-primary/10 w-full mb-6">
-        <div className="container mx-auto px-4 md:px-6 py-8 md:py-12">
+        <div className="container mx-auto px-4 md:px-6 py-4 md:py-12">
             <div className="flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-6">
                 <div className="flex-shrink-0">
-                    <Image src="https://picsum.photos/seed/201/200/200" alt="Special Offer" width={150} height={150} className="rounded-full object-cover" data-ai-hint="dessert pastry"/>
+                    <Image src="https://picsum.photos/seed/201/200/200" alt="Special Offer" width={100} height={100} className="rounded-full object-cover md:w-[150px] md:h-[150px]" data-ai-hint="dessert pastry"/>
                 </div>
                 <div className="flex-grow">
                     <p className="text-lg font-medium text-primary">Sweet Deals Just For You</p>

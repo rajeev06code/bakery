@@ -52,15 +52,15 @@ export default function Home() {
             src="https://hicaps.com.ph/wp-content/uploads/2022/12/bakery-products.jpg"
             alt="Assortment of baked goods" 
             width={1200} 
-            height={400}
+            height={300}
             className="w-full h-auto object-cover"
             data-ai-hint="bakery products"
           />
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm p-6 md:p-8 flex flex-col justify-center">
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm p-4 md:p-6 flex flex-col justify-center">
             <div className="text-white">
               <p className="text-sm font-medium">Get special discount</p>
-              <h2 className="text-3xl md:text-4xl font-bold">Up to 50%</h2>
-              <Button asChild size="sm" className="mt-4 rounded-full bg-white/20 backdrop-blur-sm border-white/30 border text-white hover:bg-white/30">
+              <h2 className="text-2xl md:text-3xl font-bold">Up to 50%</h2>
+              <Button asChild size="sm" className="mt-3 rounded-full bg-white/20 backdrop-blur-sm border-white/30 border text-white hover:bg-white/30">
                 <Link href="/products">Get now</Link>
               </Button>
             </div>

@@ -49,7 +49,7 @@ export default function Home() {
         {/* Special Offer Section */}
         <section className="relative w-full rounded-2xl overflow-hidden mb-8 shadow-lg">
           <Image 
-            src="https://picsum.photos/seed/bakery/1200/400"
+            src="https://hicaps.com.ph/wp-content/uploads/2022/12/bakery-products.jpg"
             alt="Assortment of baked goods" 
             width={1200} 
             height={400}

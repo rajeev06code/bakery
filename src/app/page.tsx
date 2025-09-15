@@ -32,15 +32,22 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="relative h-[60vh] md:h-[70vh] bg-cover bg-center" style={{backgroundImage: "url('https://picsum.photos/seed/1/1800/1200')"}} data-ai-hint="bakery interior">
-        <div className="absolute inset-0 bg-black/30"></div>
-        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-white p-4">
-          <h1 className="text-4xl md:text-6xl font-extrabold font-headline leading-tight">Sweet Surrender</h1>
-          <p className="mt-4 text-lg md:text-xl max-w-2xl">A delightful journey into the world of artisanal bakery and sweets.</p>
-          <Button asChild size="lg" className="mt-8 rounded-full">
-            <Link href="/products">Explore Our Collection</Link>
-          </Button>
+      {/* Special Offer Section */}
+      <section className="bg-primary/10 w-full">
+        <div className="container mx-auto px-4 md:px-6 py-8 md:py-12">
+            <div className="flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-6">
+                <div className="flex-shrink-0">
+                    <Image src="https://picsum.photos/seed/201/200/200" alt="Special Offer" width={150} height={150} className="rounded-full object-cover" data-ai-hint="dessert pastry"/>
+                </div>
+                <div className="flex-grow">
+                    <p className="text-lg font-medium text-primary">Sweet Deals Just For You</p>
+                    <h2 className="text-3xl md:text-5xl font-bold">Up to 50% Off</h2>
+                    <p className="text-muted-foreground mt-2 max-w-md mx-auto md:mx-0">on selected cakes and pastries this week! Don't miss out on these delicious savings.</p>
+                    <Button asChild size="lg" className="mt-4 rounded-full">
+                        <Link href="/products">Shop Now</Link>
+                    </Button>
+                </div>
+            </div>
         </div>
       </section>
 
@@ -84,21 +91,6 @@ export default function Home() {
             </div>
         </div>
 
-        {/* Special Offer */}
-        <div className="bg-primary/10 rounded-2xl p-6 md:p-10 flex flex-col md:flex-row items-center gap-6">
-            <div className="flex-shrink-0">
-                <Image src="https://picsum.photos/seed/201/200/200" alt="Special Offer" width={150} height={150} className="rounded-lg object-cover" data-ai-hint="dessert pastry"/>
-            </div>
-            <div className="flex-grow text-center md:text-left">
-                <p className="text-lg font-medium">Get a special discount</p>
-                <h2 className="text-3xl md:text-4xl font-bold text-primary">Up to 50% Off</h2>
-                <p className="text-muted-foreground mt-2">on selected cakes and pastries this week!</p>
-                <Button asChild size="lg" className="mt-4 rounded-full">
-                    <Link href="/products">Shop Now</Link>
-
-                </Button>
-            </div>
-        </div>
       </div>
       <CategoryModal
         open={!!selectedCategory}

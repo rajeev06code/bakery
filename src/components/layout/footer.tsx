@@ -3,7 +3,7 @@ import { Twitter, Instagram, Facebook } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="bg-secondary text-foreground py-8">
+    <footer className="bg-secondary text-foreground py-8 hidden md:block">
       <div className="container mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
           <h3 className="text-lg font-headline font-semibold mb-4">Sweet Surrender</h3>

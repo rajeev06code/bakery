@@ -1,36 +1,52 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/lib/types";
-import { ArrowRight } from "lucide-react";
+import { Plus } from "lucide-react";
+import { useCart } from "@/hooks/use-cart.tsx";
+import { useToast } from "@/hooks/use-toast";
 
 type ProductCardProps = {
   product: Product;
 };
 
 export function ProductCard({ product }: ProductCardProps) {
+  const { addToCart } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(product, 1);
+    toast({
+      title: "Added to cart",
+      description: `${product.name} has been added to your cart.`,
+    });
+  };
+
   return (
-    <Card className="group overflow-hidden transition-all duration-300 hover:shadow-xl">
-      <Link href={`/products/${product.id}`}>
-        <div className="overflow-hidden">
-          <Image
-            src={product.images[0]}
-            alt={product.name}
-            width={400}
-            height={400}
-            className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            data-ai-hint={product.category}
-          />
+    <div className="group overflow-hidden rounded-2xl bg-card transition-all duration-300 shadow-sm hover:shadow-lg">
+      <Link href={`/products/${product.id}`} className="block p-3">
+        <Image
+          src={product.images[0]}
+          alt={product.name}
+          width={400}
+          height={400}
+          className="aspect-square w-full object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
+          data-ai-hint={product.category}
+        />
+        <div className="pt-3">
+          <h3 className="text-base font-semibold truncate">{product.name}</h3>
+          <div className="flex items-center justify-between mt-1">
+            <p className="text-lg font-bold text-primary">${product.price.toFixed(2)}</p>
+            <Button size="icon" className="h-8 w-8 rounded-full" onClick={handleAddToCart}>
+              <Plus className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
-        <CardContent className="p-4">
-          <h3 className="text-lg font-headline font-semibold truncate">{product.name}</h3>
-          <p className="text-lg font-semibold text-primary">${product.price.toFixed(2)}</p>
-          <Button variant="ghost" className="w-full justify-start p-0 h-auto mt-2 text-accent">
-            View Details <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
-        </CardContent>
       </Link>
-    </Card>
+    </div>
   );
 }

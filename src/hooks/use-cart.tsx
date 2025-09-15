@@ -62,12 +62,15 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const updateQuantity = (productId: string, quantity: number) => {
+    if (quantity <= 0) {
+      removeFromCart(productId);
+      return;
+    }
     setItems((prevItems) =>
       prevItems
         .map((item) =>
           item.product.id === productId ? { ...item, quantity } : item
         )
-        .filter((item) => item.quantity > 0)
     );
   };
   

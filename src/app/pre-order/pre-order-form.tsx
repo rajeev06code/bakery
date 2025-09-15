@@ -53,7 +53,7 @@ export function PreOrderForm() {
     <Card>
       <form action={formAction}>
         <CardHeader>
-          <CardTitle className="font-headline">Booking Details</CardTitle>
+          <CardTitle>Booking Details</CardTitle>
           <CardDescription>Select items, date, and add any special requests.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -120,7 +120,7 @@ export function PreOrderForm() {
           {state.suggestions && (
              <Alert>
               <Sparkles className="h-4 w-4" />
-              <AlertTitle className="font-headline">Suggestions!</AlertTitle>
+              <AlertTitle>Suggestions!</AlertTitle>
               <AlertDescription className="space-y-4">
                 <p>One or more items you selected might be unavailable on your chosen date. Here are some substitutions we think you'll love:</p>
                 <div>
@@ -140,7 +140,7 @@ export function PreOrderForm() {
           {!state.loading && !state.error && state.suggestions === null && (
             <Alert variant="default" className="bg-green-50 border-green-200">
                 <AlertTriangle className="h-4 w-4 text-green-600" />
-                <AlertTitle className="text-green-800 font-headline">Good News!</AlertTitle>
+                <AlertTitle className="text-green-800">Good News!</AlertTitle>
                 <AlertDescription className="text-green-700">
                     All selected items seem to be available. If any issues arise, we can suggest alternatives.
                 </AlertDescription>

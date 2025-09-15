@@ -1,92 +1,69 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { products } from "@/lib/data";
 import { ProductCard } from "@/components/product-card";
-import { CakeSlice, Cookie, Wheat, IceCream2 } from "lucide-react";
+import { Cake, Cookie, Donut, Wheat, Search, Settings2 } from "lucide-react";
 
 const categories = [
-  { name: "Cakes", href: "/products?category=Cakes", icon: CakeSlice },
-  { name: "Pastries", href: "/products?category=Pastries", icon: Cookie },
-  { name: "Sweets", href: "/products?category=Sweets", icon: IceCream2 },
-  { name: "Breads", href: "/products?category=Breads", icon: Wheat },
+  { name: "Bread", href: "/products?category=Breads", icon: Wheat },
+  { name: "Cakes", href: "/products?category=Cakes", icon: Cake },
+  { name: "Cookies", href: "/products?category=Sweets", icon: Cookie },
+  { name: "Donut", href: "/products?category=Sweets", icon: Donut },
 ];
 
 export default function Home() {
   const featuredProducts = products.slice(0, 4);
 
   return (
-    <div className="flex flex-col min-h-[100dvh]">
-      <section className="relative w-full h-[60vh] md:h-[80vh]">
-        <Image
-          src="https://picsum.photos/seed/1/1800/1200"
-          alt="Artisanal cake"
-          fill
-          priority
-          className="object-cover"
-          data-ai-hint="bakery interior"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-        <div className="relative h-full flex flex-col items-center justify-center text-center text-primary-foreground p-4">
-          <h1 className="text-4xl md:text-6xl font-headline font-bold text-white drop-shadow-lg">
-            Sweet Surrender
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg md:text-xl text-white/90 drop-shadow-md">
-            A delightful journey into the world of artisanal bakery and sweets.
-          </p>
-          <Button asChild size="lg" className="mt-8 bg-primary hover:bg-primary/90 text-primary-foreground">
-            <Link href="/products">Shop Now</Link>
+    <div className="flex flex-col min-h-screen bg-background">
+      <div className="container mx-auto px-4 md:px-6 py-6">
+        
+        {/* Special Offer */}
+        <div className="bg-primary/10 rounded-2xl p-6 flex items-center gap-4 mb-6">
+            <div className="flex-shrink-0">
+                <Image src="https://picsum.photos/seed/201/200/200" alt="Special Offer" width={100} height={100} className="rounded-lg object-cover" data-ai-hint="dessert pastry"/>
+            </div>
+            <div className="flex-grow">
+                <p className="text-sm font-medium">Get special discount</p>
+                <h2 className="text-2xl font-bold text-primary">Up to 50%</h2>
+                <Button asChild size="sm" className="mt-2 rounded-full">
+                    <Link href="/products">Get now</Link>
+                </Button>
+            </div>
+        </div>
+
+        {/* Search Bar */}
+        <div className="relative mb-6">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Input placeholder="Search" className="pl-12 h-12 rounded-full bg-secondary border-none" />
+          <Button variant="ghost" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full">
+            <Settings2 className="h-5 w-5 text-muted-foreground" />
           </Button>
         </div>
-      </section>
 
-      <section className="w-full py-12 md:py-20 bg-secondary">
-        <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-3xl font-headline font-bold text-center mb-10">
-            Shop by Category
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {categories.map((category) => (
-              <Link href={category.href} key={category.name}>
-                <Card className="group overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1">
-                  <CardContent className="p-6 flex flex-col items-center justify-center gap-4">
-                    <category.icon className="h-12 w-12 text-accent" />
-                    <h3 className="text-xl font-semibold font-headline text-center">
-                      {category.name}
-                    </h3>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
+        {/* Categories */}
+        <div className="flex items-center justify-between gap-4 mb-6 overflow-x-auto pb-2 -mx-4 px-4">
+          {categories.map((category, index) => (
+            <Link href={category.href} key={category.name} className="flex-shrink-0">
+              <div className={`flex flex-col items-center gap-2 w-20 ${index === 0 ? 'text-primary' : 'text-muted-foreground'}`}>
+                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center ${index === 0 ? 'bg-primary/10' : 'bg-secondary'}`}>
+                  <category.icon className="h-8 w-8" />
+                </div>
+                <p className="text-sm font-medium">{category.name}</p>
+              </div>
+            </Link>
+          ))}
         </div>
-      </section>
 
-      <section className="w-full py-12 md:py-20">
-        <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-3xl font-headline font-bold text-center mb-10">
-            Featured Products
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+        {/* Products */}
+        <div className="grid grid-cols-2 gap-4 md:gap-6">
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
-      </section>
-      
-      <section className="w-full py-12 md:py-20 bg-secondary">
-        <div className="container mx-auto px-4 md:px-6 text-center">
-          <h2 className="text-3xl font-headline font-bold mb-4">Special Offer!</h2>
-          <p className="text-lg text-muted-foreground mb-6">
-            Get 15% off on all pre-orders for your special events. Plan your celebration with us!
-          </p>
-          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-            <Link href="/pre-order">Pre-order Now</Link>
-          </Button>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }

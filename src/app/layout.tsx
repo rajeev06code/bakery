@@ -29,7 +29,7 @@ export default function RootLayout({
       <body className={cn('font-body antialiased min-h-screen flex flex-col bg-background')}>
         <CartProvider>
           <Header />
-          <main className="flex-grow pb-24 md:pb-8">
+          <main className="flex-grow pb-24 md:pb-8 pt-4 md:pt-0">
             {children}
           </main>
           <Footer />

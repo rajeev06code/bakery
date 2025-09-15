@@ -33,7 +33,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       {/* Special Offer Section */}
-      <section className="bg-primary/10 w-full">
+      <section className="bg-primary/10 w-full mb-6">
         <div className="container mx-auto px-4 md:px-6 py-8 md:py-12">
             <div className="flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-6">
                 <div className="flex-shrink-0">
@@ -51,7 +51,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="container mx-auto px-4 md:px-6 py-6 md:py-12">
+      <div className="container mx-auto px-4 md:px-6">
         {/* Search & Categories */}
         <div className="flex flex-col md:flex-row items-center gap-6 mb-8">
             {/* Search Bar */}

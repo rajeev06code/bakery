@@ -24,41 +24,10 @@ export function Header() {
   const { items } = useCart();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
-  const getTitle = () => {
-    if (pathname === '/') return 'Home';
-    if (pathname.startsWith('/products/')) return '';
-    if (pathname === '/products') return 'Our Collection';
-    if (pathname === '/cart') return 'My Cart';
-    if (pathname === '/checkout') return 'Checkout';
-    if (pathname.startsWith('/orders/')) return 'Order Details';
-    if (pathname === '/orders') return 'My Orders';
-    if (pathname === '/login') return 'Login';
-    if (pathname === '/signup') return 'Sign Up';
-    return '';
-  }
-
-  const title = getTitle();
-  const showBackButton = !['/'].includes(pathname) && !pathname.startsWith('/products') && !pathname.startsWith('/orders');
-
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      {/* Mobile Header */}
-      <div className="container flex h-16 items-center justify-between px-4 md:hidden">
-        <div className="flex items-center gap-2">
-          {showBackButton && (
-            <Button variant="ghost" size="icon" asChild>
-              <Link href={pathname.includes('/products/') ? '/products' : pathname.includes('/orders/') ? '/orders' : '/'} >
-                <ArrowLeft />
-              </Link>
-            </Button>
-          )}
-           {!showBackButton && <h1 className="text-xl font-bold font-headline">Sweet Surrender</h1>}
-        </div>
-         <h1 className="text-lg font-semibold absolute left-1/2 -translate-x-1/2">{title}</h1>
-      </div>
-
+    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 hidden md:flex">
       {/* Desktop Header */}
-      <div className="container hidden h-20 items-center justify-between md:flex">
+      <div className="container h-20 items-center justify-between flex">
         <Link href="/" className="text-2xl font-bold font-headline">
           Sweet Surrender
         </Link>

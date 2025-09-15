@@ -18,50 +18,67 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <div className="container mx-auto px-4 md:px-6 py-6">
-        
-        {/* Special Offer */}
-        <div className="bg-primary/10 rounded-2xl p-6 flex items-center gap-4 mb-6">
-            <div className="flex-shrink-0">
-                <Image src="https://picsum.photos/seed/201/200/200" alt="Special Offer" width={100} height={100} className="rounded-lg object-cover" data-ai-hint="dessert pastry"/>
-            </div>
-            <div className="flex-grow">
-                <p className="text-sm font-medium">Get special discount</p>
-                <h2 className="text-2xl font-bold text-primary">Up to 50%</h2>
-                <Button asChild size="sm" className="mt-2 rounded-full">
-                    <Link href="/products">Get now</Link>
-                </Button>
-            </div>
-        </div>
-
-        {/* Search Bar */}
-        <div className="relative mb-6">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-          <Input placeholder="Search" className="pl-12 h-12 rounded-full bg-secondary border-none" />
-          <Button variant="ghost" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full">
-            <Settings2 className="h-5 w-5 text-muted-foreground" />
+      {/* Hero Section */}
+      <section className="relative h-[60vh] md:h-[70vh] bg-cover bg-center" style={{backgroundImage: "url('https://picsum.photos/seed/1/1800/1200')"}} data-ai-hint="bakery interior">
+        <div className="absolute inset-0 bg-black/30"></div>
+        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-white p-4">
+          <h1 className="text-4xl md:text-6xl font-extrabold font-headline leading-tight">Sweet Surrender</h1>
+          <p className="mt-4 text-lg md:text-xl max-w-2xl">A delightful journey into the world of artisanal bakery and sweets.</p>
+          <Button asChild size="lg" className="mt-8 rounded-full">
+            <Link href="/products">Explore Our Collection</Link>
           </Button>
         </div>
+      </section>
 
-        {/* Categories */}
-        <div className="flex items-center justify-between gap-4 mb-6 overflow-x-auto pb-2 -mx-4 px-4">
-          {categories.map((category, index) => (
-            <Link href={category.href} key={category.name} className="flex-shrink-0">
-              <div className={`flex flex-col items-center gap-2 w-20 ${index === 0 ? 'text-primary' : 'text-muted-foreground'}`}>
-                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center ${index === 0 ? 'bg-primary/10' : 'bg-secondary'}`}>
-                  <category.icon className="h-8 w-8" />
-                </div>
-                <p className="text-sm font-medium">{category.name}</p>
-              </div>
-            </Link>
-          ))}
+      <div className="container mx-auto px-4 md:px-6 py-6 md:py-12">
+        {/* Search & Categories */}
+        <div className="flex flex-col md:flex-row items-center gap-6 mb-8">
+            {/* Search Bar */}
+            <div className="relative w-full md:w-1/3">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Input placeholder="Search for treats..." className="pl-12 h-12 rounded-full bg-secondary border-none" />
+              <Button variant="ghost" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full">
+                <Settings2 className="h-5 w-5 text-muted-foreground" />
+              </Button>
+            </div>
+             {/* Categories */}
+            <div className="flex items-center justify-between gap-4 overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:flex-1 md:justify-end">
+              {categories.map((category, index) => (
+                <Link href={category.href} key={category.name} className="flex-shrink-0">
+                  <div className={`flex flex-col items-center gap-2 w-20`}>
+                    <div className={`w-16 h-16 rounded-2xl flex items-center justify-center bg-secondary hover:bg-primary/10 transition-colors`}>
+                      <category.icon className="h-8 w-8 text-muted-foreground" />
+                    </div>
+                    <p className="text-sm font-medium text-muted-foreground">{category.name}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
         </div>
 
-        {/* Products */}
-        <div className="grid grid-cols-2 gap-4 md:gap-6">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+        {/* Featured Products */}
+        <div className="mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold font-headline mb-6 text-center">Featured Products</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+              {featuredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+        </div>
+
+        {/* Special Offer */}
+        <div className="bg-primary/10 rounded-2xl p-6 md:p-10 flex flex-col md:flex-row items-center gap-6">
+            <div className="flex-shrink-0">
+                <Image src="https://picsum.photos/seed/201/200/200" alt="Special Offer" width={150} height={150} className="rounded-lg object-cover" data-ai-hint="dessert pastry"/>
+            </div>
+            <div className="flex-grow text-center md:text-left">
+                <p className="text-lg font-medium">Get a special discount</p>
+                <h2 className="text-3xl md:text-4xl font-bold text-primary">Up to 50% Off</h2>
+                <p className="text-muted-foreground mt-2">on selected cakes and pastries this week!</p>
+                <Button asChild size="lg" className="mt-4 rounded-full">
+                    <Link href="/products">Shop Now</Link>
+                </Button>
+            </div>
         </div>
       </div>
     </div>

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/hooks/use-cart.tsx";
 import { useToast } from "@/hooks/use-toast";
 import type { Product } from "@/lib/types";
-import { ChevronDown, Heart } from "lucide-react";
+import { ChevronDown, Heart, Minus, Plus } from "lucide-react";
 
 type ProductDetailsClientProps = {
   product: Product;
@@ -29,29 +29,36 @@ export function ProductDetailsClient({ product }: ProductDetailsClientProps) {
   const decreaseQuantity = () => setQuantity((prev) => Math.max(1, prev - 1));
 
   return (
-    <div className="flex flex-col">
-      <div className="relative -mx-6 -mt-6">
+    <div className="flex flex-col md:grid md:grid-cols-2 md:gap-12">
+      {/* Image Section */}
+      <div className="relative -mx-6 md:mx-0 md:-mt-0">
         <Image
           src={product.images[0]}
           alt={product.name}
           width={800}
           height={800}
-          className="object-cover w-full h-auto aspect-square"
+          className="object-cover w-full h-auto aspect-square md:rounded-2xl"
           data-ai-hint={product.category}
           priority
         />
-        <Button variant="ghost" size="icon" className="absolute top-4 right-4 bg-white/50 backdrop-blur-sm rounded-full">
+         <Button variant="ghost" size="icon" className="absolute top-4 right-4 bg-white/50 backdrop-blur-sm rounded-full hidden md:flex">
             <Heart className="text-foreground"/>
         </Button>
       </div>
       
-      <div className="bg-card rounded-t-3xl -mt-8 p-6 z-10 flex-grow flex flex-col">
+      {/* Details Section */}
+      <div className="bg-card rounded-t-3xl -mt-8 p-6 z-10 flex-grow flex flex-col md:rounded-none md:mt-0 md:p-0">
         <div className="flex-grow">
-          <h1 className="text-2xl font-bold">{product.name}</h1>
-          <p className="text-muted-foreground mt-2">{product.description}</p>
+          <div className="flex justify-between items-start">
+            <h1 className="text-2xl md:text-4xl font-bold font-headline">{product.name}</h1>
+            <Button variant="ghost" size="icon" className="rounded-full md:hidden -mt-2">
+                <Heart className="text-foreground"/>
+            </Button>
+          </div>
           <p className="text-2xl font-bold text-primary my-4">${product.price.toFixed(2)}</p>
+          <p className="text-muted-foreground mt-2 md:text-base">{product.description}</p>
           
-          <div className="space-y-4">
+          <div className="space-y-4 mt-6">
               <div className="flex justify-between items-center">
                   <span className="font-medium">Size</span>
                   <Button variant="ghost" className="text-muted-foreground">
@@ -63,11 +70,15 @@ export function ProductDetailsClient({ product }: ProductDetailsClientProps) {
 
         <div className="flex items-center gap-4 mt-8">
             <div className="flex items-center gap-4 rounded-full bg-secondary p-1">
-                <Button size="icon" variant="ghost" className="rounded-full" onClick={decreaseQuantity}>-</Button>
-                <span className="font-bold w-6 text-center">{quantity}</span>
-                <Button size="icon" variant="ghost" className="rounded-full" onClick={increaseQuantity}>+</Button>
+                <Button size="icon" variant="ghost" className="rounded-full h-10 w-10" onClick={decreaseQuantity}>
+                  <Minus className="w-4 h-4"/>
+                </Button>
+                <span className="font-bold w-6 text-center text-lg">{quantity}</span>
+                <Button size="icon" variant="ghost" className="rounded-full h-10 w-10" onClick={increaseQuantity}>
+                  <Plus className="w-4 h-4"/>
+                </Button>
             </div>
-            <Button size="lg" onClick={handleAddToCart} className="flex-grow rounded-full">
+            <Button size="lg" onClick={handleAddToCart} className="flex-grow rounded-full h-12 text-base">
                 Add to cart
             </Button>
         </div>

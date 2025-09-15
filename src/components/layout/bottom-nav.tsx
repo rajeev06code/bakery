@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Heart, ShoppingCart, User } from "lucide-react";
+import { Home, Heart, ShoppingCart, User,Compass } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/hooks/use-cart.tsx";
 
 const navItems = [
   { href: "/", icon: Home, label: "Home" },
-  { href: "/wishlist", icon: Heart, label: "Wishlist" },
+  { href: "/products", icon: Compass, label: "Products" },
   { href: "/cart", icon: ShoppingCart, label: "Cart" },
-  { href: "/profile", icon: User, label: "Profile" },
+  { href: "/orders", icon: User, label: "Orders" },
 ];
 
 export function BottomNav() {

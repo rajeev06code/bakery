@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Toaster } from "@/components/ui/toaster"
 import { CartProvider } from '@/hooks/use-cart.tsx';
 import { Header } from '@/components/layout/header';
+import { Footer } from '@/components/layout/footer';
 import { BottomNav } from '@/components/layout/bottom-nav';
 import { cn } from '@/lib/utils';
 import './globals.css';
@@ -28,9 +29,10 @@ export default function RootLayout({
       <body className={cn('font-body antialiased min-h-screen flex flex-col bg-background')}>
         <CartProvider>
           <Header />
-          <main className="flex-grow pb-24 md:pb-0">
+          <main className="flex-grow pb-24 md:pb-8">
             {children}
           </main>
+          <Footer />
           <BottomNav />
           <Toaster />
         </CartProvider>

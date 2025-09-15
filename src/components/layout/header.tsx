@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ShoppingCart, User, Menu, Search, Settings2 } from "lucide-react";
+import { ArrowLeft, ShoppingCart, User, Menu, Search, Settings2, ListOrdered, ClipboardList } from "lucide-react";
 import { usePathname } from 'next/navigation';
 import { useCart } from "@/hooks/use-cart.tsx";
 import {
@@ -14,11 +14,13 @@ import {
 import { Input } from "../ui/input";
 import { useState } from "react";
 import { AuthModal } from "../auth/auth-modal";
+import { PreOrderModal } from "../pre-order-modal";
+import { OrdersModal } from "../orders-modal";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/pre-order", label: "Pre-Order" },
-  { href: "/orders", label: "Track Order" },
+  { id: "pre-order", label: "Pre-Order" },
+  { id: "track-order", label: "Track Order" },
 ];
 
 export function Header() {
@@ -26,6 +28,16 @@ export function Header() {
   const { items } = useCart();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const [isAuthModalOpen, setAuthModalOpen] = useState(false);
+  const [isPreOrderModalOpen, setPreOrderModalOpen] = useState(false);
+  const [isOrdersModalOpen, setOrdersModalOpen] = useState(false);
+
+  const handleNavClick = (id?: string) => {
+    if (id === 'pre-order') {
+      setPreOrderModalOpen(true);
+    } else if (id === 'track-order') {
+      setOrdersModalOpen(true);
+    }
+  }
 
   return (
     <>
@@ -59,13 +71,23 @@ export function Header() {
           </Link>
           <nav className="flex items-center gap-4 text-sm font-medium">
             {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`transition-colors hover:text-primary whitespace-nowrap ${pathname === link.href ? 'text-primary' : 'text-muted-foreground'}`}
-              >
-                {link.label}
-              </Link>
+              link.href ? (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`transition-colors hover:text-primary whitespace-nowrap ${pathname === link.href ? 'text-primary' : 'text-muted-foreground'}`}
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                 <button
+                  key={link.id}
+                  onClick={() => handleNavClick(link.id)}
+                  className="transition-colors hover:text-primary whitespace-nowrap text-muted-foreground"
+                >
+                  {link.label}
+                </button>
+              )
             ))}
           </nav>
           <div className="flex items-center gap-4 flex-grow justify-end">
@@ -95,6 +117,8 @@ export function Header() {
         </div>
       </header>
       <AuthModal open={isAuthModalOpen} onOpenChange={setAuthModalOpen} />
+      <PreOrderModal open={isPreOrderModalOpen} onOpenChange={setPreOrderModalOpen} />
+      <OrdersModal open={isOrdersModalOpen} onOpenChange={setOrdersModalOpen} />
     </>
   );
 }

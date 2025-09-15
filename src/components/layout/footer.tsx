@@ -1,8 +1,17 @@
+"use client";
+
 import Link from "next/link";
 import { Twitter, Instagram, Facebook } from 'lucide-react';
+import { useState } from "react";
+import { PreOrderModal } from "../pre-order-modal";
+import { OrdersModal } from "../orders-modal";
 
 export function Footer() {
+  const [isPreOrderModalOpen, setPreOrderModalOpen] = useState(false);
+  const [isOrdersModalOpen, setOrdersModalOpen] = useState(false);
+  
   return (
+    <>
     <footer className="bg-secondary text-foreground py-8 hidden md:block">
       <div className="container mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
@@ -13,8 +22,8 @@ export function Footer() {
           <h3 className="text-lg font-headline font-semibold mb-4">Quick Links</h3>
           <ul className="space-y-2">
             <li><Link href="/" className="text-sm hover:text-primary transition-colors">Home</Link></li>
-            <li><Link href="/pre-order" className="text-sm hover:text-primary transition-colors">Pre-Order</Link></li>
-            <li><Link href="/orders" className="text-sm hover:text-primary transition-colors">Track Order</Link></li>
+            <li><button onClick={() => setPreOrderModalOpen(true)} className="text-sm hover:text-primary transition-colors">Pre-Order</button></li>
+            <li><button onClick={() => setOrdersModalOpen(true)} className="text-sm hover:text-primary transition-colors">Track Order</button></li>
           </ul>
         </div>
         <div>
@@ -36,5 +45,8 @@ export function Footer() {
         <p>&copy; {new Date().getFullYear()} Bake Point. All rights reserved.</p>
       </div>
     </footer>
+    <PreOrderModal open={isPreOrderModalOpen} onOpenChange={setPreOrderModalOpen} />
+    <OrdersModal open={isOrdersModalOpen} onOpenChange={setOrdersModalOpen} />
+    </>
   );
 }

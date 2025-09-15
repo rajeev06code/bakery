@@ -3,21 +3,33 @@
 import { useSearchParams } from 'next/navigation';
 import { ProductCard } from '@/components/product-card';
 import { products } from '@/lib/data';
-import type { ProductCategory } from '@/lib/types';
+import type { ProductCategory, Product } from '@/lib/types';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Link from 'next/link';
+import { useState } from 'react';
+import { ProductDetailsModal } from '@/components/product-details-modal';
 
 const categories: ProductCategory[] = ['Cakes', 'Pastries', 'Sweets', 'Breads'];
 
 export default function ProductsPage() {
   const searchParams = useSearchParams();
   const selectedCategory = searchParams.get('category') as ProductCategory | null;
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   const filteredProducts = selectedCategory
     ? products.filter((product) => product.category === selectedCategory)
     : products;
+  
+  const openProductModal = (product: Product) => {
+    setSelectedProduct(product);
+  }
+
+  const closeProductModal = () => {
+    setSelectedProduct(null);
+  }
 
   return (
+    <>
     <div className="container mx-auto px-4 md:px-6 py-12">
       <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-headline font-bold">Our Collection</h1>
@@ -43,7 +55,7 @@ export default function ProductsPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
         {filteredProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard key={product.id} product={product} onProductClick={openProductModal} />
         ))}
       </div>
 
@@ -54,5 +66,11 @@ export default function ProductsPage() {
         </div>
       )}
     </div>
+     <ProductDetailsModal
+        open={!!selectedProduct}
+        onOpenChange={(isOpen) => !isOpen && closeProductModal()}
+        product={selectedProduct}
+      />
+    </>
   );
 }

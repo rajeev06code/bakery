@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/lib/types";
 import { Plus } from "lucide-react";
@@ -10,9 +9,10 @@ import { useToast } from "@/hooks/use-toast";
 
 type ProductCardProps = {
   product: Product;
+  onProductClick: (product: Product) => void;
 };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, onProductClick }: ProductCardProps) {
   const { addToCart } = useCart();
   const { toast } = useToast();
 
@@ -26,9 +26,13 @@ export function ProductCard({ product }: ProductCardProps) {
     });
   };
 
+  const handleClick = () => {
+    onProductClick(product);
+  }
+
   return (
-    <div className="group overflow-hidden rounded-2xl bg-card transition-all duration-300 shadow-sm hover:shadow-lg">
-      <Link href={`/products/${product.id}`} className="block p-3">
+    <div className="group overflow-hidden rounded-2xl bg-card transition-all duration-300 shadow-sm hover:shadow-lg" onClick={handleClick} role="button">
+      <div className="block p-3">
         <Image
           src={product.images[0]}
           alt={product.name}
@@ -46,7 +50,7 @@ export function ProductCard({ product }: ProductCardProps) {
             </Button>
           </div>
         </div>
-      </Link>
+      </div>
     </div>
   );
 }

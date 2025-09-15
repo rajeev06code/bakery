@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/lib/data";
 import type { ProductCategory, Product } from "@/lib/types";
-import { useCart } from "@/hooks/use-cart";
+import { useCart } from "@/hooks/use-cart.tsx";
 import { useToast } from "@/hooks/use-toast";
 import {
   Dialog,
@@ -17,6 +17,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { Plus, Minus, ShoppingCart } from "lucide-react";
+import { ProductDetailsModal } from "./product-details-modal";
 
 interface CategoryModalProps {
   open: boolean;
@@ -27,6 +28,8 @@ interface CategoryModalProps {
 export function CategoryModal({ open, onOpenChange, category }: CategoryModalProps) {
   const { toast } = useToast();
   const { items, addToCart, updateQuantity } = useCart();
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
 
@@ -46,10 +49,20 @@ export function CategoryModal({ open, onOpenChange, category }: CategoryModalPro
   const getCartItem = (productId: string) => {
     return items.find((item) => item.product.id === productId);
   };
+  
+  const openProductModal = (product: Product) => {
+    setSelectedProduct(product);
+  }
+
+  const closeProductModal = () => {
+    setSelectedProduct(null);
+  }
+
 
   if (!category) return null;
 
   return (
+    <>
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[425px] md:max-w-md p-0 flex flex-col h-full md:h-[90vh]">
         <DialogHeader className="p-6 pb-2">
@@ -63,7 +76,7 @@ export function CategoryModal({ open, onOpenChange, category }: CategoryModalPro
             {categoryProducts.map((product) => {
               const cartItem = getCartItem(product.id);
               return (
-                <div key={product.id} className="flex items-center gap-4">
+                <div key={product.id} className="flex items-center gap-4" onClick={() => openProductModal(product)} role="button">
                   <Image
                     src={product.images[0]}
                     alt={product.name}
@@ -76,7 +89,7 @@ export function CategoryModal({ open, onOpenChange, category }: CategoryModalPro
                     <p className="text-sm text-muted-foreground">${product.price.toFixed(2)}</p>
                   </div>
                   {cartItem ? (
-                     <div className="flex items-center gap-1 bg-secondary rounded-full p-1">
+                     <div className="flex items-center gap-1 bg-secondary rounded-full p-1" onClick={(e) => e.stopPropagation()}>
                         <Button variant="ghost" size="icon" className="h-6 w-6 rounded-full" onClick={() => updateQuantity(cartItem.product.id, cartItem.quantity - 1)}>
                           <Minus className="h-4 w-4" />
                         </Button>
@@ -90,7 +103,10 @@ export function CategoryModal({ open, onOpenChange, category }: CategoryModalPro
                       variant="outline"
                       size="sm"
                       className="rounded-full"
-                      onClick={() => handleAddToCart(product)}
+                      onClick={(e) => {
+                          e.stopPropagation();
+                          handleAddToCart(product);
+                      }}
                     >
                       <Plus className="mr-2 h-4 w-4" /> Add
                     </Button>
@@ -120,5 +136,11 @@ export function CategoryModal({ open, onOpenChange, category }: CategoryModalPro
         )}
       </DialogContent>
     </Dialog>
+    <ProductDetailsModal
+        open={!!selectedProduct}
+        onOpenChange={(isOpen) => !isOpen && closeProductModal()}
+        product={selectedProduct}
+      />
+    </>
   );
 }

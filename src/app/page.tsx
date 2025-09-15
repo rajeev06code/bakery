@@ -8,8 +8,10 @@ import { Input } from "@/components/ui/input";
 import { products } from "@/lib/data";
 import { ProductCard } from "@/components/product-card";
 import { Cake, Cookie, Donut, Wheat, Search, Settings2 } from "lucide-react";
-import type { ProductCategory } from "@/lib/types";
+import type { ProductCategory, Product } from "@/lib/types";
 import { CategoryModal } from "@/components/category-modal";
+import { ProductDetailsModal } from "@/components/product-details-modal";
+
 
 const categories = [
   { name: "Breads" as ProductCategory, icon: Wheat },
@@ -21,6 +23,8 @@ const categories = [
 export default function Home() {
   const featuredProducts = products.slice(0, 4);
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
 
   const openCategoryModal = (category: ProductCategory) => {
     setSelectedCategory(category);
@@ -29,6 +33,14 @@ export default function Home() {
   const closeCategoryModal = () => {
     setSelectedCategory(null);
   };
+
+  const openProductModal = (product: Product) => {
+    setSelectedProduct(product);
+  }
+
+  const closeProductModal = () => {
+    setSelectedProduct(null);
+  }
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -89,7 +101,7 @@ export default function Home() {
             <h2 className="text-2xl md:text-3xl font-bold font-headline mb-6 text-center">Featured Products</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
               {featuredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard key={product.id} product={product} onProductClick={openProductModal} />
               ))}
             </div>
         </div>
@@ -99,6 +111,11 @@ export default function Home() {
         open={!!selectedCategory}
         onOpenChange={(isOpen) => !isOpen && closeCategoryModal()}
         category={selectedCategory}
+      />
+      <ProductDetailsModal
+        open={!!selectedProduct}
+        onOpenChange={(isOpen) => !isOpen && closeProductModal()}
+        product={selectedProduct}
       />
     </div>
   );

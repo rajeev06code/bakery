@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, Sparkles, AlertTriangle } from "lucide-react";
+import { CalendarIcon, Sparkles, AlertTriangle, Loader } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
@@ -22,8 +22,8 @@ function SubmitButton() {
   const { pending } = useFormStatus();
   return (
     <Button type="submit" className="w-full" disabled={pending}>
-      {pending ? "Getting Suggestions..." : "Check Availability & Get AI Suggestions"}
-      {pending && <Sparkles className="ml-2 h-4 w-4 animate-spin" />}
+      {pending ? "Getting Suggestions..." : "Check Availability & Get Suggestions"}
+      {pending && <Loader className="ml-2 h-4 w-4 animate-spin" />}
     </Button>
   );
 }
@@ -120,9 +120,9 @@ export function PreOrderForm() {
           {state.suggestions && (
              <Alert>
               <Sparkles className="h-4 w-4" />
-              <AlertTitle className="font-headline">AI-Powered Suggestions!</AlertTitle>
+              <AlertTitle className="font-headline">Suggestions!</AlertTitle>
               <AlertDescription className="space-y-4">
-                <p>One or more items you selected might be unavailable on your chosen date. Here are some smart substitutions our AI assistant thinks you'll love:</p>
+                <p>One or more items you selected might be unavailable on your chosen date. Here are some substitutions we think you'll love:</p>
                 <div>
                     <h4 className="font-semibold">Suggested Substitutions:</h4>
                     <ul className="list-disc pl-5 text-sm">
@@ -142,7 +142,7 @@ export function PreOrderForm() {
                 <AlertTriangle className="h-4 w-4 text-green-600" />
                 <AlertTitle className="text-green-800 font-headline">Good News!</AlertTitle>
                 <AlertDescription className="text-green-700">
-                    All selected items seem to be available. If any issues arise, our AI can suggest alternatives.
+                    All selected items seem to be available. If any issues arise, we can suggest alternatives.
                 </AlertDescription>
             </Alert>
           )}

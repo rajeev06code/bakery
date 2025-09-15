@@ -1,8 +1,12 @@
 "use server";
 
 import { z } from "zod";
-import { suggestOrderSubstitutions } from "@/ai/flows/suggest-order-substitutions";
-import type { SuggestOrderSubstitutionsOutput } from "@/ai/flows/suggest-order-substitutions";
+
+// This is a mock of the previous AI-generated output.
+export interface SuggestOrderSubstitutionsOutput {
+  suggestedSubstitutions: string[];
+  reasoning: string;
+}
 
 export interface AIState {
     suggestions: SuggestOrderSubstitutionsOutput | null;
@@ -31,7 +35,7 @@ export async function getAiSuggestions(prevState: AIState, formData: FormData): 
     };
   }
 
-  const { items, date, comments } = parse.data;
+  const { items } = parse.data;
 
   // In a real application, you would check inventory for the selected date.
   // Here, we simulate that one of the selected items is unavailable.
@@ -46,19 +50,22 @@ export async function getAiSuggestions(prevState: AIState, formData: FormData): 
     }
   }
 
+  // Simulate a delay to mimic an API call
+  await new Promise(resolve => setTimeout(resolve, 1000));
+
   try {
-    const suggestions = await suggestOrderSubstitutions({
-      unavailableItems: unavailableItems,
-      customerComments: comments || "No comments provided.",
-      orderDate: date,
-    });
+    // This is now a static mock instead of a call to a Genkit flow.
+    const suggestions: SuggestOrderSubstitutionsOutput = {
+      suggestedSubstitutions: ["Almond Croissant", "Chocolate Chip Cookie"],
+      reasoning: "The selected item is out of stock on this date. Based on your preferences for pastries, the Almond Croissant is a popular alternative. For a sweet treat, the Chocolate Chip Cookie is also a great choice.",
+    };
     
     return { suggestions, error: null, loading: false };
   } catch (error) {
     console.error(error);
     return {
       suggestions: null,
-      error: "We couldn't get AI suggestions at this time. Please try again.",
+      error: "We couldn't get suggestions at this time. Please try again.",
       loading: false,
     };
   }

@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "A beautiful, elegant cake on a stand.",
+      "imageUrl": "https://picsum.photos/seed/1/1800/1200",
+      "imageHint": "bakery interior"
+    },
+    {
+      "id": "cake-1-1",
+      "description": "Close up of a chocolate fudge cake slice.",
+      "imageUrl": "https://picsum.photos/seed/101/600/600",
+      "imageHint": "chocolate cake"
+    },
+    {
+      "id": "cake-1-2",
+      "description": "Top view of a whole chocolate fudge cake.",
+      "imageUrl": "https://picsum.photos/seed/102/600/600",
+      "imageHint": "chocolate cake"
+    },
+    {
+      "id": "cake-2-1",
+      "description": "Slice of red velvet cake on a plate.",
+      "imageUrl": "https://picsum.photos/seed/103/600/600",
+      "imageHint": "red velvet cake"
+    },
+    {
+      "id": "cake-2-2",
+      "description": "Full red velvet cake decorated with frosting.",
+      "imageUrl": "https://picsum.photos/seed/104/600/600",
+      "imageHint": "red velvet cake"
+    },
+    {
+      "id": "pastry-1-1",
+      "description": "Golden brown butter croissant on a marble surface.",
+      "imageUrl": "https://picsum.photos/seed/105/600/600",
+      "imageHint": "croissant"
+    },
+    {
+      "id": "pastry-1-2",
+      "description": "A basket of fresh butter croissants.",
+      "imageUrl": "https://picsum.photos/seed/106/600/600",
+      "imageHint": "croissant"
+    },
+    {
+      "id": "pastry-2-1",
+      "description": "An almond croissant dusted with powdered sugar.",
+      "imageUrl": "https://picsum.photos/seed/107/600/600",
+      "imageHint": "almond croissant"
+    },
+    {
+      "id": "sweet-1-1",
+      "description": "A colorful array of French macarons.",
+      "imageUrl": "https://picsum.photos/seed/108/600/600",
+      "imageHint": "macarons"
+    },
+    {
+      "id": "sweet-2-1",
+      "description": "A stack of fudgy chocolate brownies.",
+      "imageUrl": "https://picsum.photos/seed/109/600/600",
+      "imageHint": "brownie"
+    },
+    {
+      "id": "bread-1-1",
+      "description": "A rustic loaf of sourdough bread.",
+      "imageUrl": "https://picsum.photos/seed/110/600/600",
+      "imageHint": "sourdough bread"
+    },
+    {
+      "id": "bread-2-1",
+      "description": "Sliced whole wheat brioche loaf.",
+      "imageUrl": "https://picsum.photos/seed/111/600/600",
+      "imageHint": "brioche bread"
+    }
+  ]
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useCart } from "@/hooks/use-cart";
+import { useCart } from "@/hooks/use-cart.tsx";
 import { useToast } from "@/hooks/use-toast";
 import {
   Dialog,
@@ -57,7 +57,7 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-4xl p-0">
+      <DialogContent className="max-w-4xl p-0">
         <div className="p-6 md:p-8">
             {orderId ? (
                 <div className="flex flex-col items-center justify-center text-center py-12">

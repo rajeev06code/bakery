@@ -15,11 +15,10 @@ import {
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { useCart } from "@/hooks/use-cart";
-import { useRouter } from "next/navigation";
-import { useToast } from "@/hooks/use-toast";
+import { useCart } from "@/hooks/use-cart.tsx";
 import Image from "next/image";
 import { ScrollArea } from "./ui/scroll-area";
+import { Separator } from "./ui/separator";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -59,12 +58,12 @@ export function CheckoutForm({ onOrderPlaced }: CheckoutFormProps) {
   }
 
   return (
-    <div className="grid md:grid-cols-2 gap-8">
+    <div className="grid md:grid-cols-2 gap-8 md:gap-12">
       <div className="md:col-span-1">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <Card className="border-none shadow-none">
-              <CardHeader className="px-1">
+            <Card className="border-none shadow-none p-0">
+              <CardHeader className="px-1 pb-4">
                 <CardTitle className="font-headline text-lg">Shipping Information</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4 p-1">
@@ -101,8 +100,8 @@ export function CheckoutForm({ onOrderPlaced }: CheckoutFormProps) {
               </CardContent>
             </Card>
 
-            <Card className="border-none shadow-none">
-              <CardHeader className="px-1">
+            <Card className="border-none shadow-none p-0">
+              <CardHeader className="px-1 pb-4">
                 <CardTitle className="font-headline text-lg">Payment Method</CardTitle>
               </CardHeader>
               <CardContent className="p-1">
@@ -112,15 +111,15 @@ export function CheckoutForm({ onOrderPlaced }: CheckoutFormProps) {
                       <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex flex-col space-y-2">
                         <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[[data-state=checked]]:border-primary">
                           <FormControl><RadioGroupItem value="card" /></FormControl>
-                          <FormLabel className="font-normal flex-grow">Credit/Debit Card</FormLabel>
+                          <FormLabel className="font-normal flex-grow cursor-pointer">Credit/Debit Card</FormLabel>
                         </FormItem>
                         <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[[data-state=checked]]:border-primary">
                           <FormControl><RadioGroupItem value="upi" /></FormControl>
-                          <FormLabel className="font-normal flex-grow">UPI</FormLabel>
+                          <FormLabel className="font-normal flex-grow cursor-pointer">UPI</FormLabel>
                         </FormItem>
                         <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[[data-state=checked]]:border-primary">
                           <FormControl><RadioGroupItem value="cod" /></FormControl>
-                          <FormLabel className="font-normal flex-grow">Cash on Delivery (COD)</FormLabel>
+                          <FormLabel className="font-normal flex-grow cursor-pointer">Cash on Delivery (COD)</FormLabel>
                         </FormItem>
                       </RadioGroup>
                     </FormControl>
@@ -129,24 +128,24 @@ export function CheckoutForm({ onOrderPlaced }: CheckoutFormProps) {
                 )}/>
               </CardContent>
             </Card>
-            <div className="p-1">
-              <Button type="submit" size="lg" className="w-full">Place Order for ${total.toFixed(2)}</Button>
+            <div className="p-1 pt-4">
+              <Button type="submit" size="lg" className="w-full h-12 text-base rounded-full">Place Order for ${total.toFixed(2)}</Button>
             </div>
           </form>
         </Form>
       </div>
-      <div className="md:col-span-1">
-        <Card className="border-none shadow-none">
-          <CardHeader className="px-1">
+      <div className="md:col-span-1 bg-secondary/50 rounded-lg p-6">
+        <Card className="border-none shadow-none bg-transparent">
+          <CardHeader className="px-1 pb-4">
             <CardTitle className="font-headline text-lg">Order Summary</CardTitle>
           </CardHeader>
           <CardContent className="p-1">
-            <ScrollArea className="h-64 pr-4">
+            <ScrollArea className="h-72 pr-4">
             <div className="space-y-4">
               {items.map(item => (
                 <div key={item.product.id} className="flex justify-between items-center">
                   <div className="flex items-center gap-4">
-                    <Image src={item.product.images[0]} alt={item.product.name} width={64} height={64} className="rounded-md" />
+                    <Image src={item.product.images[0]} alt={item.product.name} width={64} height={64} className="rounded-md object-cover" />
                     <div>
                       <p className="font-semibold">{item.product.name}</p>
                       <p className="text-sm text-muted-foreground">Qty: {item.quantity}</p>
@@ -158,6 +157,7 @@ export function CheckoutForm({ onOrderPlaced }: CheckoutFormProps) {
             </div>
             </ScrollArea>
           </CardContent>
+           <Separator className="my-4"/>
           <CardFooter className="flex-col space-y-2 p-1">
             <div className="w-full flex justify-between text-sm">
               <p className="text-muted-foreground">Subtotal</p>
@@ -167,7 +167,8 @@ export function CheckoutForm({ onOrderPlaced }: CheckoutFormProps) {
               <p className="text-muted-foreground">Shipping</p>
               <p>${shipping.toFixed(2)}</p>
             </div>
-            <div className="w-full flex justify-between font-bold">
+             <Separator className="my-2" />
+            <div className="w-full flex justify-between font-bold text-lg">
               <p>Total</p>
               <p>${total.toFixed(2)}</p>
             </div>

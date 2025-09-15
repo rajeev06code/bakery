@@ -47,7 +47,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <div className="container mx-auto px-4 md:px-6">
         {/* Special Offer Section */}
-        <section className="relative w-full rounded-2xl overflow-hidden mb-8 shadow-lg">
+        <section className="relative w-full rounded-2xl overflow-hidden mb-8 shadow-lg h-40 md:h-52">
           <Image 
             src="https://hicaps.com.ph/wp-content/uploads/2022/12/bakery-products.jpg"
             alt="Assortment of baked goods" 

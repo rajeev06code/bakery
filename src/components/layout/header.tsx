@@ -12,6 +12,8 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Input } from "../ui/input";
+import { useState } from "react";
+import { AuthModal } from "../auth/auth-modal";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -24,6 +26,7 @@ export function Header() {
   const pathname = usePathname();
   const { items } = useCart();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+  const [isAuthModalOpen, setAuthModalOpen] = useState(false);
 
   return (
     <>
@@ -86,12 +89,13 @@ export function Header() {
                 </div>
               </Link>
             </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <Link href="/login"><User className="h-6 w-6" /></Link>
+            <Button variant="ghost" size="icon" onClick={() => setAuthModalOpen(true)}>
+              <User className="h-6 w-6" />
             </Button>
           </div>
         </div>
       </header>
+      <AuthModal open={isAuthModalOpen} onOpenChange={setAuthModalOpen} />
     </>
   );
 }

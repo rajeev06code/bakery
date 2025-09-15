@@ -1,4 +1,4 @@
-import Link from "next/link";
+
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -10,14 +10,17 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export default function LoginPage() {
+interface LoginFormProps {
+    onSwitchToSignup: () => void;
+}
+
+export function LoginForm({ onSwitchToSignup }: LoginFormProps) {
   return (
-    <div className="flex items-center justify-center min-h-[80vh] bg-secondary">
-      <Card className="mx-auto max-w-sm">
-        <CardHeader>
+      <Card className="border-none shadow-none">
+        <CardHeader className="text-center">
           <CardTitle className="text-2xl font-headline">Login</CardTitle>
           <CardDescription>
-            Enter your email below to login to your account
+            Welcome back! Please enter your details.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -34,9 +37,9 @@ export default function LoginPage() {
             <div className="grid gap-2">
               <div className="flex items-center">
                 <Label htmlFor="password">Password</Label>
-                <Link href="#" className="ml-auto inline-block text-sm underline">
-                  Forgot your password?
-                </Link>
+                <Button variant="link" className="ml-auto p-0 h-auto text-sm">
+                  Forgot password?
+                </Button>
               </div>
               <Input id="password" type="password" required />
             </div>
@@ -49,12 +52,11 @@ export default function LoginPage() {
           </div>
           <div className="mt-4 text-center text-sm">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="underline">
+            <Button variant="link" className="p-0 h-auto" onClick={onSwitchToSignup}>
               Sign up
-            </Link>
+            </Button>
           </div>
         </CardContent>
       </Card>
-    </div>
   );
 }

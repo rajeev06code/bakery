@@ -1,4 +1,4 @@
-import Link from "next/link";
+
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -10,11 +10,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export default function SignupPage() {
+interface SignupFormProps {
+    onSwitchToLogin: () => void;
+}
+
+export function SignupForm({ onSwitchToLogin }: SignupFormProps) {
   return (
-    <div className="flex items-center justify-center min-h-[80vh] bg-secondary">
-      <Card className="mx-auto max-w-sm">
-        <CardHeader>
+      <Card className="border-none shadow-none">
+        <CardHeader className="text-center">
           <CardTitle className="text-xl font-headline">Sign Up</CardTitle>
           <CardDescription>
             Enter your information to create an account
@@ -54,12 +57,11 @@ export default function SignupPage() {
           </div>
           <div className="mt-4 text-center text-sm">
             Already have an account?{" "}
-            <Link href="/login" className="underline">
+            <Button variant="link" className="p-0 h-auto" onClick={onSwitchToLogin}>
               Login
-            </Link>
+            </Button>
           </div>
         </CardContent>
       </Card>
-    </div>
   );
 }

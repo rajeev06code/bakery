@@ -32,26 +32,29 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      {/* Special Offer Section */}
-      <section className="bg-primary/10 w-full mb-6">
-        <div className="container mx-auto px-4 md:px-6 py-4 md:py-12">
-            <div className="flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-6">
-                <div className="flex-shrink-0">
-                    <Image src="https://picsum.photos/seed/201/200/200" alt="Special Offer" width={100} height={100} className="rounded-full object-cover md:w-[150px] md:h-[150px]" data-ai-hint="dessert pastry"/>
-                </div>
-                <div className="flex-grow">
-                    <p className="text-lg font-medium text-primary">Sweet Deals Just For You</p>
-                    <h2 className="text-3xl md:text-5xl font-bold">Up to 50% Off</h2>
-                    <p className="text-muted-foreground mt-2 max-w-md mx-auto md:mx-0">on selected cakes and pastries this week! Don't miss out on these delicious savings.</p>
-                    <Button asChild size="lg" className="mt-4 rounded-full">
-                        <Link href="/products">Shop Now</Link>
-                    </Button>
-                </div>
-            </div>
-        </div>
-      </section>
-
       <div className="container mx-auto px-4 md:px-6">
+        {/* Special Offer Section */}
+        <section className="relative w-full rounded-2xl overflow-hidden mb-8 shadow-lg">
+          <Image 
+            src="https://picsum.photos/seed/201/800/400" 
+            alt="Special Offer" 
+            width={800} 
+            height={400}
+            className="w-full h-auto object-cover"
+            data-ai-hint="dessert pastry"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent p-6 md:p-8 flex flex-col justify-center">
+            <div className="text-white">
+              <p className="text-sm font-medium">Get special discount</p>
+              <h2 className="text-3xl md:text-4xl font-bold">Up to 50%</h2>
+              <Button asChild size="sm" className="mt-4 rounded-full bg-white/20 backdrop-blur-sm border-white/30 border text-white hover:bg-white/30">
+                <Link href="/products">Get now</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+
+
         {/* Search & Categories */}
         <div className="flex flex-col md:flex-row items-center gap-6 mb-8">
             {/* Search Bar */}

@@ -23,6 +23,10 @@ const categories = [
 
 export default function Home() {
   const featuredProducts = products.slice(0, 4);
+  const popularProducts = products.slice(4, 8);
+  const mostOrdered = [...products].sort(() => 0.5 - Math.random()).slice(0, 4);
+  const bakePointSpecial = products.slice(2, 6);
+
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
@@ -94,6 +98,36 @@ export default function Home() {
             <h2 className="text-2xl md:text-3xl font-bold font-headline mb-6 text-center">Featured Products</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
               {featuredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} onProductClick={openProductModal} />
+              ))}
+            </div>
+        </div>
+
+        {/* Popular Products */}
+        <div className="mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold font-headline mb-6 text-center">Popular Products</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+              {popularProducts.map((product) => (
+                <ProductCard key={product.id} product={product} onProductClick={openProductModal} />
+              ))}
+            </div>
+        </div>
+
+        {/* Most Ordered */}
+        <div className="mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold font-headline mb-6 text-center">Most Ordered</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+              {mostOrdered.map((product) => (
+                <ProductCard key={product.id} product={product} onProductClick={openProductModal} />
+              ))}
+            </div>
+        </div>
+        
+        {/* Bake Point Special */}
+        <div className="mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold font-headline mb-6 text-center">Bake Point Special</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+              {bakePointSpecial.map((product) => (
                 <ProductCard key={product.id} product={product} onProductClick={openProductModal} />
               ))}
             </div>

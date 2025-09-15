@@ -52,7 +52,7 @@ export default function Home() {
             src="https://hicaps.com.ph/wp-content/uploads/2022/12/bakery-products.jpg"
             alt="Assortment of baked goods" 
             width={1200} 
-            height={200}
+            height={150}
             className="w-full h-auto object-cover"
             data-ai-hint="bakery products"
           />

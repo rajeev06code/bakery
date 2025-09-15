@@ -34,6 +34,24 @@ const nextConfig: NextConfig = {
         hostname: 'hicaps.com.ph',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'encrypted-tbn0.gstatic.com',
+        port: '',
+        pathname: '/**',
+      },
+       {
+        protocol: 'https',
+        hostname: 'ocakes.in',
+        port: '',
+        pathname: '/**',
+      },
+       {
+        protocol: 'https',
+        hostname: 'www.angesdesucre.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
